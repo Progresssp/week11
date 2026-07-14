@@ -3,23 +3,23 @@ import CourseCard from "../components/CourseCard";
 
 function Home() {
   return (
-    <div className="container">
-      <h1>Course Catalog</h1>
+    <>
+      <header className="page-header">
+        <p className="eyebrow">Drawer 01 — Full Index</p>
+        <h1>Every course, one drawer.</h1>
+        <p>
+          Browse the full catalog below, or use the nav to jump straight to
+          Beginner or Intermediate courses. Pull any card to see the full
+          entry.
+        </p>
+      </header>
 
-      <p>
-        Learn web development from beginner to intermediate with our curated
-        courses.
-      </p>
-
-      <div className="course-grid">
+      <div className="card-grid">
         {courses.map((course) => (
-          <CourseCard
-            key={course.id}
-            course={course}
-          />
+          <CourseCard key={course.slug} course={course} />
         ))}
       </div>
-    </div>
+    </>
   );
 }
 

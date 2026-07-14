@@ -1,55 +1,54 @@
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router";
 import { courses } from "../data/courses";
 
 function CourseDetail() {
   const { slug } = useParams();
-
   const navigate = useNavigate();
 
-  const course = courses.find(
-    (item) => item.slug === slug
-  );
+  const course = courses.find((c) => c.slug === slug);
 
   if (!course) {
     return (
-      <div className="container">
-        <h1>Course Not Found</h1>
+      <div className="not-found">
+        <p className="eyebrow">Card Not Filed</p>
+        <div className="stamp">NOT FOUND</div>
+        <p>
+          There's no course card under "{slug}". It may have been pulled from
+          the drawer, or the reference number is off.
+        </p>
+        <Link to="/" className="back-button">
+          Back to full index
+        </Link>
       </div>
     );
   }
 
-  return (
-    <div className="container">
+  const badgeClass =
+    course.category === "Beginner" ? "badge beginner" : "badge intermediate";
 
-      <button
-        className="back-btn"
-        onClick={() => navigate(-1)}
-      >
+  return (
+    <>
+      <button className="back-button" onClick={() => navigate(-1)}>
         ← Back
       </button>
 
-      <h1>{course.title}</h1>
+      <article className="detail-card">
+        <div className="detail-meta-row">
+          <span className={badgeClass}>{course.category}</span>
+          <span className="detail-duration">{course.duration}</span>
+        </div>
 
-      <p>
-        <strong>Category:</strong>{" "}
-        {course.category}
-      </p>
+        <h1>{course.title}</h1>
+        <p className="detail-description">{course.description}</p>
 
-      <p>
-        <strong>Duration:</strong>{" "}
-        {course.duration}
-      </p>
-
-      <p>{course.description}</p>
-
-      <h2>Topics Covered</h2>
-
-      <ul>
-        {course.topics.map((topic) => (
-          <li key={topic}>{topic}</li>
-        ))}
-      </ul>
-    </div>
+        <h2>Topics Covered</h2>
+        <ul className="topics-list">
+          {course.topics.map((topic) => (
+            <li key={topic}>{topic}</li>
+          ))}
+        </ul>
+      </article>
+    </>
   );
 }
 

@@ -1,18 +1,16 @@
 import { Link } from "react-router";
 
 function CourseCard({ course }) {
+  const badgeClass =
+    course.category === "Beginner" ? "badge beginner" : "badge intermediate";
+
   return (
-    <Link
-      className="card"
-      to={`/courses/${course.slug}`}
-    >
-      <h2>{course.title}</h2>
-
-      <span className="badge">
-        {course.category}
-      </span>
-
-      <p>{course.duration}</p>
+    <Link to={`/courses/${course.slug}`} className="course-card">
+      <div className="card-top-row">
+        <span className={badgeClass}>{course.category}</span>
+      </div>
+      <h3 className="card-title">{course.title}</h3>
+      <span className="card-duration">{course.duration}</span>
     </Link>
   );
 }
